@@ -16,6 +16,18 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #14151a; font: 18px/1.45 "Google Sans", "Segoe UI", sans-serif; }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html { scroll-behavior: smooth; }
+.list { position: fixed; z-index: 5; top: 16px; right: max(20px, calc(50vw - 720px + 64px)); width: 250px; }
+.list button { display: flex; align-items: center; gap: 14px; height: 46px; margin-left: auto; padding: 0 16px; border: 0; border-radius: 8px; background: #14151a; color: #fff; font: 500 18px/1 "Google Sans", "Segoe UI", sans-serif; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
+.list button:hover { background: #2a2c34; }
+.list button svg { width: 18px; height: 18px; transition: rotate .2s; }
+.list button[aria-expanded=true] svg { rotate: 180deg; }
+.list ul { list-style: none; margin: 8px 0 0; padding: 8px; max-height: calc(100dvh - 86px); overflow-y: auto; border-radius: 10px; background: #fff; box-shadow: 0 20px 50px rgb(0 0 0 / .35); }
+.list ul[hidden] { display: none; }
+.list a { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px; border-radius: 6px; color: #14151a; text-decoration: none; }
+.list a:hover, .list a[aria-current] { background: #eceef2; }
+.list img { width: 28px; height: 28px; flex: none; }
+.list :focus-visible { outline-color: #5b8cff; outline-offset: 2px; }
 .app { background: var(--bg); color: var(--ink); overflow: hidden; }
 .app ::selection { background: var(--ink); color: var(--bg); }
 .in { max-width: 1440px; margin: 0 auto; min-height: 460px; display: grid; grid-template-columns: minmax(400px, 5fr) 7fr; gap: clamp(32px, 5vw, 80px); padding-left: clamp(20px, 5vw, 80px); }
@@ -43,7 +55,8 @@ details ul { margin: 6px 0 0; padding-left: 20px; max-width: 32em; }
 .help p { margin: 0; max-width: 34em; --ink: #f2f3f5; }
 @media (max-width: 900px) {
   .in { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
-  .text { padding: 48px 0 32px; }
+  .text { padding: 84px 0 32px; }
+  .list { top: 14px; right: 20px; }
   .text p { font-size: 18px; margin: 14px 0 24px; }
   .get { gap: 10px; }
   .get a { flex: 1 1 0; justify-content: center; padding: 0 8px; gap: 8px; font-size: 16.5px; }
@@ -54,6 +67,7 @@ details ul { margin: 6px 0 0; padding-left: 20px; max-width: 32em; }
   .icon { width: 180px; height: 180px; margin: 10px auto 0; } #pult-pc .pic { height: 236px; margin-right: 0; }
   .help .in { grid-template-columns: 1fr; padding: 48px 20px 56px; } .help h2 { font-size: 27px; line-height: 1.15; }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .list button svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -61,6 +75,10 @@ details ul { margin: 6px 0 0; padding-left: 20px; max-width: 32em; }
 <symbol id="windows" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="android" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
+<nav class="list" aria-label="Программы">
+  <button type="button" aria-expanded="false" aria-controls="list">Программы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <ul id="list" hidden><li><a href="#htmlcraft"><img src="img/htmlcraft.png" alt="" width="28" height="28">HtmlCraft</a></li><li><a href="#clipo"><img src="img/clipo.png" alt="" width="28" height="28">Clipo</a></li><li><a href="#vetka"><img src="img/vetka.png" alt="" width="28" height="28">Ветка</a></li><li><a href="#pro-reader"><img src="img/pro-reader.png" alt="" width="28" height="28">Pro Reader</a></li><li><a href="#pro-gram"><img src="img/pro-gram.png" alt="" width="28" height="28">PRO GRAM</a></li><li><a href="#pult-pc"><img src="img/pult-pc.png" alt="" width="28" height="28">Пульт ПК</a></li><li><a href="#pro-keyboard"><img src="img/pro-keyboard.svg" alt="" width="28" height="28">Pro Keyboard</a></li></ul>
+</nav>
 <main>
 <h1>Программы для Windows и Android, последние версии</h1>
 <section class="app" id="htmlcraft" style="--bg: #ff5a14; --ink: #1c0a02">
@@ -146,6 +164,17 @@ details ul { margin: 6px 0 0; padding-left: 20px; max-width: 32em; }
   <p><b>Android</b> просит разрешение. Откройте «Настройки» в этом же окне, разрешите установку из браузера и вернитесь назад.</p>
 </div></section>
 </main>
-<script>document.documentElement.dataset.os = /Android/i.test(navigator.userAgent) ? "android" : "windows";</script>
+<script>document.documentElement.dataset.os = /Android/i.test(navigator.userAgent) ? "android" : "windows";
+const nav = document.querySelector(".list"), key = nav.querySelector("button"), list = nav.querySelector("ul");
+function open(on) {
+  list.hidden = !on; key.setAttribute("aria-expanded", on); if (!on) return;
+  const now = [...document.querySelectorAll(".app")].filter((s) => s.getBoundingClientRect().top < innerHeight / 3).at(-1);
+  nav.querySelectorAll("a").forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + now?.id));
+}
+key.addEventListener("click", () => open(list.hidden));
+list.addEventListener("click", (e) => { if (e.target.closest("a")) open(false); });
+document.addEventListener("pointerdown", (e) => { if (!nav.contains(e.target)) open(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !list.hidden) { open(false); key.focus(); } });
+</script>
 </body>
 </html>
