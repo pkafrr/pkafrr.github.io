@@ -5,6 +5,10 @@
  "htmlcraft": {
   "windows": "0.6.0"
  },
+ "pro-gram": {
+  "android": "0.1.27",
+  "windows": "0.1.27"
+ },
  "pro-keyboard": {
   "android": "0.2.15"
  },
