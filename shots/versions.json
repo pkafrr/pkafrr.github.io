@@ -1,0 +1,23 @@
+{
+ "clipo": {
+  "windows": "0.6.3"
+ },
+ "htmlcraft": {
+  "windows": "0.6.0"
+ },
+ "pro-keyboard": {
+  "android": "0.2.15"
+ },
+ "pro-player": {
+  "android": "0.26.0",
+  "windows": "0.13.0"
+ },
+ "pro-reader": {
+  "android": "0.3.3",
+  "windows": "0.3.3"
+ },
+ "vetka": {
+  "android": "2.0.16",
+  "windows": "2.0.16"
+ }
+}
